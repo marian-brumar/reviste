@@ -152,7 +152,7 @@ list.addEventListener('click',e=>{
   const b=e.target.closest('button[data-pdf]'); if(!b) return;
   document.getElementById('rt').textContent=b.dataset.title;
   document.getElementById('rn').href=b.dataset.pdf;
-   dlg.showModal();
+  dlg.showModal();
   requestAnimationFrame(()=>{rf.src=b.dataset.pdf+'#view=FitH'});
 });
 document.getElementById('rc').onclick=()=>dlg.close();
