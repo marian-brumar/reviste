@@ -4,87 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Publicațiile mele</title>
-<meta name="description" content="Lista publicațiilor mele, cu link-uri de citire și descărcare.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Articole, cărți și studii publicate, cu link de citire și descărcare.">
 <style>
 :root{
-  --bg:#f6f7f9; --surface:#ffffff; --ink:#16202e; --muted:#5b6678;
-  --line:#dde1e8; --accent:#0b6b63; --accent-ink:#ffffff;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#eef4fc; --card:#ffffff; --ink:#0b1b33; --muted:#5a6b85; --line:rgba(10,60,140,.12);
+  --blue:#0a5fd6; --glass:rgba(238,244,252,.75); --seg:#dce8f8; --seg-on:#ffffff;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#10151c; --surface:#171e28; --ink:#e8ecf2; --muted:#9aa5b6; --line:#27313f; --accent:#4fc3b7; --accent-ink:#06201d;}
+  :root{--bg:#050c1a; --card:#0d1930; --ink:#eaf1fb; --muted:#8fa3c2; --line:rgba(120,170,255,.16);
+    --blue:#4da3ff; --glass:rgba(5,12,26,.75); --seg:#0d1930; --seg-on:#1c3357;}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:1rem}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
-.wrap{max-width:52rem;margin:0 auto;padding:3rem 1.25rem 4rem}
-header h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;margin:0 0 .75rem;letter-spacing:-.01em}
-header p{font-family:var(--serif);font-size:1.2rem;color:var(--muted);max-width:38rem;margin:0}
-.tools{display:flex;flex-wrap:wrap;gap:.75rem;margin:2.25rem 0 1.5rem;align-items:center}
-.tools input{flex:1 1 14rem;padding:.65rem .85rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.4rem .8rem;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.year{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--line)}
-.year>h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0;color:var(--muted)}
-.pub+.pub{margin-top:1.75rem}
-.pub h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1.3;margin:0 0 .2rem}
-.meta{color:var(--muted);font-size:.92rem;margin:0 0 .5rem}
-.desc{margin:0 0 .6rem;max-width:40rem}
-.links{display:flex;gap:1rem;font-size:.95rem;font-weight:500}
-.empty{color:var(--muted);padding:2rem 0}
-footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-@media (max-width:34rem){.year{grid-template-columns:1fr;gap:.5rem}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.47;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px;border-radius:8px}
+
+.nav{position:sticky;top:0;z-index:10;height:52px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(1.25rem,calc((100% - 70rem)/2));background:var(--glass);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line);font-size:.9rem}
+.nav strong{font-weight:600}
+.nav a{color:var(--muted)}
+
+.hero{text-align:center;padding:6rem 1.25rem 3.5rem;max-width:56rem;margin:0 auto;
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{font-size:clamp(2.8rem,9vw,5.5rem);line-height:1.04;font-weight:700;letter-spacing:-.035em;margin:0 0 1rem}
+.hero p{font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.3;color:var(--muted);font-weight:400;max-width:40rem;margin:0 auto;letter-spacing:-.015em}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.bar{max-width:70rem;margin:0 auto;padding:0 1.25rem 1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--seg);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:.9rem;padding:.4rem 1rem;border-radius:999px;cursor:pointer;transition:background .2s}
+.seg button[aria-pressed="true"]{background:var(--seg-on);box-shadow:0 1px 4px rgba(0,0,0,.14);font-weight:600}
+.search{width:min(100%,18rem);padding:.6rem 1rem;border:0;border-radius:999px;background:var(--seg);color:var(--ink);font:inherit;font-size:.95rem}
+.search::placeholder{color:var(--muted)}
+
+.grid{max-width:70rem;margin:0 auto;padding:0 1.25rem 4rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1.25rem}
+.card{background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:scale(1.015);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.cover{height:11rem;display:flex;align-items:flex-end;justify-content:space-between;padding:1.25rem 1.5rem;color:#fff;
+  background:linear-gradient(135deg,var(--a),var(--b));background-size:cover;background-position:center}
+.cover .t{font-size:.95rem;font-weight:600;opacity:.95}
+.cover .y{font-size:2.6rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.body{padding:1.5rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.body h2{font-size:1.4rem;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0}
+.meta{margin:0;color:var(--muted);font-size:.9rem}
+.desc{margin:.25rem 0 0;font-size:1rem}
+.links{margin-top:auto;padding-top:.9rem;display:flex;gap:1.25rem;font-size:1rem}
+.links a::after{content:" \203A"}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 0}
+
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 1.25rem 3rem;border-top:1px solid var(--line);max-width:70rem;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.hero{animation:none}.card{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Numele Tău</h1>
-    <p>Aici găsești articolele, cărțile și lucrările mele publicate. Fiecare are link de citire sau descărcare.</p>
-  </header>
+<nav class="nav">
+  <strong>Numele Tău</strong>
+  <a href="mailto:adresa@exemplu.ro">Contact</a>
+</nav>
 
-  <div class="tools">
-    <input id="q" type="search" placeholder="Caută după titlu, autor sau subiect" aria-label="Caută publicații">
-    <div class="chips" id="chips" role="group" aria-label="Filtrează după tip"></div>
-  </div>
+<section class="hero">
+  <h1>Publicațiile mele.</h1>
+  <p>Articole, cărți și studii, adunate într-un singur loc. Citește online sau descarcă direct PDF-ul.</p>
+</section>
 
-  <main id="list" aria-live="polite"></main>
-
-  <footer>Contact: <a href="mailto:adresa@exemplu.ro">adresa@exemplu.ro</a></footer>
+<div class="bar">
+  <div class="seg" id="seg" role="group" aria-label="Filtrează după tip"></div>
+  <input class="search" id="q" type="search" placeholder="Caută" aria-label="Caută publicații">
 </div>
+
+<main class="grid" id="list" aria-live="polite"></main>
+
+<footer>© <span id="yr"></span> Numele Tău. Toate drepturile rezervate.</footer>
 
 <script>
 /* ===== EDITEAZĂ AICI: adaugă, șterge sau modifică publicațiile =====
-   type: Articol, Carte, Studiu, Raport etc. (apare automat ca filtru)
-   link: adresa de citire; pdf: fișierul din folderul pdf/ (lasă "" dacă nu există) */
+   type: Articol, Carte, Studiu etc. (devine automat filtru)
+   link: adresa de citire (lasă "" dacă nu există)
+   pdf: fișierul din folderul pdf/ (lasă "" dacă nu există)
+   cover: (opțional) adresa unei imagini de copertă, ex. "img/carte.jpg" */
 const PUBLICATII = [
   { title:"Titlul primei publicații", authors:"Numele Tău, Coautor Exemplu", year:2025, type:"Articol",
     venue:"Numele revistei, nr. 12", description:"O scurtă descriere de două-trei propoziții despre ce prezintă lucrarea.",
-    link:"https://exemplu.ro/articol-1", pdf:"pdf/articol-1.pdf" },
+    link:"https://exemplu.ro/articol-1", pdf:"pdf/articol-1.pdf", cover:"" },
   { title:"Titlul celei de-a doua publicații", authors:"Numele Tău", year:2024, type:"Carte",
     venue:"Editura Exemplu", description:"Descrierea cărții, subiectul și publicul căruia i se adresează.",
-    link:"https://exemplu.ro/carte", pdf:"" },
+    link:"https://exemplu.ro/carte", pdf:"", cover:"" },
   { title:"Titlul celei de-a treia publicații", authors:"Coautor Exemplu, Numele Tău", year:2024, type:"Studiu",
     venue:"Conferința Exemplu", description:"Pe scurt, întrebarea studiată și concluzia principală.",
-    link:"", pdf:"pdf/studiu.pdf" }
+    link:"", pdf:"pdf/studiu.pdf", cover:"" }
 ];
 /* ================================================================= */
 
-const list=document.getElementById('list'), q=document.getElementById('q'), chips=document.getElementById('chips');
+const PALETE=[["#0a84ff","#0040a8"],["#2f6bff","#10246b"],["#4cc3ff","#0a5fd6"],["#3a7bd5","#0b2a66"],["#6aa8ff","#1e3a8a"]];
+const list=document.getElementById('list'), q=document.getElementById('q'), seg=document.getElementById('seg');
+document.getElementById('yr').textContent=new Date().getFullYear();
 let tip='Toate';
 const types=['Toate',...new Set(PUBLICATII.map(p=>p.type))];
 types.forEach(t=>{
   const b=document.createElement('button');
-  b.className='chip'; b.textContent=t; b.setAttribute('aria-pressed',t===tip);
-  b.onclick=()=>{tip=t;[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===t));render()};
-  chips.appendChild(b);
+  b.textContent=t; b.setAttribute('aria-pressed',t===tip);
+  b.onclick=()=>{tip=t;[...seg.children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===t));render()};
+  seg.appendChild(b);
 });
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function render(){
@@ -92,15 +119,18 @@ function render(){
   const items=PUBLICATII.filter(p=>(tip==='Toate'||p.type===tip)&&
     [p.title,p.authors,p.description,p.venue,p.type].join(' ').toLowerCase().includes(term))
     .sort((a,b)=>b.year-a.year);
-  if(!items.length){list.innerHTML='<p class="empty">Nu am găsit nicio publicație. Încearcă alt termen sau alt filtru.</p>';return}
-  const years=[...new Set(items.map(p=>p.year))];
-  list.innerHTML=years.map(y=>`<section class="year"><h2>${y}</h2><div>`+
-    items.filter(p=>p.year===y).map(p=>`<article class="pub">
-      <h3>${esc(p.title)}</h3>
-      <p class="meta">${esc(p.authors)}, ${esc(p.venue)}</p>
-      <p class="desc">${esc(p.description)}</p>
-      <div class="links">${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Citește online</a>`:''}${p.pdf?`<a href="${esc(p.pdf)}" download>Descarcă PDF</a>`:''}</div>
-    </article>`).join('')+`</div></section>`).join('');
+  if(!items.length){list.innerHTML='<p class="empty">Nicio publicație găsită. Încearcă alt termen sau alt filtru.</p>';return}
+  list.innerHTML=items.map(p=>{
+    const i=types.indexOf(p.type)%PALETE.length, [a,b]=PALETE[i];
+    const bg=p.cover?`background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.45)),url('${esc(p.cover)}');`:'';
+    return `<article class="card">
+      <div class="cover" style="--a:${a};--b:${b};${bg}"><span class="t">${esc(p.type)}</span><span class="y">${p.year}</span></div>
+      <div class="body">
+        <h2>${esc(p.title)}</h2>
+        <p class="meta">${esc(p.authors)}<br>${esc(p.venue)}</p>
+        <p class="desc">${esc(p.description)}</p>
+        <div class="links">${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Citește online</a>`:''}${p.pdf?`<a href="${esc(p.pdf)}" download>Descarcă PDF</a>`:''}</div>
+      </div></article>`}).join('');
 }
 q.addEventListener('input',render);
 render();
