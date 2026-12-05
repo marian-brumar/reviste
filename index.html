@@ -106,7 +106,7 @@ footer p{margin:.3rem 0}
 </footer>
 
 <script>
- ===== EDITEAZĂ AICI: adaugă, șterge sau modifică publicațiile =====
+/* ===== EDITEAZĂ AICI: adaugă, șterge sau modifică publicațiile =====
    type: Articol, Carte, Studiu etc. (devine automat filtru)
    link: adresa de citire (lasă "" dacă nu există)
    pdf: fișierul din folderul pdf/ (lasă "" dacă nu există)
@@ -157,4 +157,13 @@ list.addEventListener('click',e=>{
   document.getElementById('rt').textContent=b.dataset.title;
   document.getElementById('rn').href=b.dataset.pdf;
   dlg.showModal();
-  requestAnimationFrame(()=>{rf.src=b.dataset
+  requestAnimationFrame(()=>{rf.src=b.dataset.pdf+'#view=FitH'});
+});
+document.getElementById('rc').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{rf.src='about:blank'});
+q.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
