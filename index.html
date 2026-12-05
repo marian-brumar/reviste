@@ -56,7 +56,17 @@ a:hover{text-decoration:underline}
 .meta{margin:0;color:var(--muted);font-size:.9rem}
 .desc{margin:.25rem 0 0;font-size:1rem}
 .links{margin-top:auto;padding-top:.9rem;display:flex;gap:1.25rem;font-size:1rem}
-.links a::after{content:" \203A"}
+.links button{font:inherit;color:var(--blue);background:none;border:0;padding:0;cursor:pointer}
+.links button:hover{text-decoration:underline}
+.links a::after,.links button::after{content:" \203A"}
+dialog.reader{width:min(96vw,62rem);height:92vh;max-height:92vh;border:0;border-radius:24px;padding:0;background:var(--card);color:var(--ink);overflow:hidden}
+dialog.reader[open]{display:flex;flex-direction:column}
+dialog.reader::backdrop{background:rgba(0,10,30,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.25rem;border-bottom:1px solid var(--line);font-size:.95rem}
+.rhead strong{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rhead span{display:flex;gap:1rem;align-items:center;flex-shrink:0}
+.rhead button{font:inherit;border:0;border-radius:999px;background:var(--blue);color:#fff;padding:.35rem .95rem;cursor:pointer}
+dialog.reader iframe{flex:1;width:100%;border:0;background:#fff}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 0}
 
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 1.25rem 3rem;border-top:1px solid var(--line);max-width:70rem;margin:0 auto}
@@ -80,6 +90,14 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 1.25re
 </div>
 
 <main class="grid" id="list" aria-live="polite"></main>
+
+<dialog class="reader" id="reader" aria-label="Cititor PDF">
+  <div class="rhead">
+    <strong id="rt"></strong>
+    <span><a id="rn" href="#" target="_blank" rel="noopener">Deschide în filă nouă</a><button type="button" id="rc">Închide</button></span>
+  </div>
+  <iframe id="rf" title="Revista în format PDF"></iframe>
+</dialog>
 
 <footer>© <span id="yr"></span> Liceul Tehnologic ,,Anghel Saligny" Baia Mare. Marian Brumar - Toate drepturile rezervate.</footer>
 
@@ -126,9 +144,20 @@ function render(){
         <h2>${esc(p.title)}</h2>
         <p class="meta">${esc(p.authors)}<br>${esc(p.venue)}</p>
         <p class="desc">${esc(p.description)}</p>
-        <div class="links">${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Citește online</a>`:''}${p.pdf?`<a href="${esc(p.pdf)}" download>Descarcă PDF</a>`:''}</div>
+        <div class="links">${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Citește online</a>`:''}${p.pdf?`<button type="button" data-pdf="${esc(p.pdf)}" data-title="${esc(p.title)}">Citește pe site</button><a href="${esc(p.pdf)}" download>Descarcă PDF</a>`:''}</div>
       </div></article>`}).join('');
 }
+const dlg=document.getElementById('reader'), rf=document.getElementById('rf');
+list.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-pdf]'); if(!b) return;
+  document.getElementById('rt').textContent=b.dataset.title;
+  document.getElementById('rn').href=b.dataset.pdf;
+  rf.src=b.dataset.pdf+'#view=FitH';
+  dlg.showModal();
+});
+document.getElementById('rc').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{rf.src='about:blank'});
 q.addEventListener('input',render);
 render();
 </script>
