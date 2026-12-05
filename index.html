@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicațiile mele</title>
+<meta name="description" content="Lista publicațiilor mele, cu link-uri de citire și descărcare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#16202e; --muted:#5b6678;
+  --line:#dde1e8; --accent:#0b6b63; --accent-ink:#ffffff;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10151c; --surface:#171e28; --ink:#e8ecf2; --muted:#9aa5b6; --line:#27313f; --accent:#4fc3b7; --accent-ink:#06201d;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:1rem}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:52rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+header h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;margin:0 0 .75rem;letter-spacing:-.01em}
+header p{font-family:var(--serif);font-size:1.2rem;color:var(--muted);max-width:38rem;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:.75rem;margin:2.25rem 0 1.5rem;align-items:center}
+.tools input{flex:1 1 14rem;padding:.65rem .85rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.4rem .8rem;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.year{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--line)}
+.year>h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0;color:var(--muted)}
+.pub+.pub{margin-top:1.75rem}
+.pub h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1.3;margin:0 0 .2rem}
+.meta{color:var(--muted);font-size:.92rem;margin:0 0 .5rem}
+.desc{margin:0 0 .6rem;max-width:40rem}
+.links{display:flex;gap:1rem;font-size:.95rem;font-weight:500}
+.empty{color:var(--muted);padding:2rem 0}
+footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:34rem){.year{grid-template-columns:1fr;gap:.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Numele Tău</h1>
+    <p>Aici găsești articolele, cărțile și lucrările mele publicate. Fiecare are link de citire sau descărcare.</p>
+  </header>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Caută după titlu, autor sau subiect" aria-label="Caută publicații">
+    <div class="chips" id="chips" role="group" aria-label="Filtrează după tip"></div>
+  </div>
+
+  <main id="list" aria-live="polite"></main>
+
+  <footer>Contact: <a href="mailto:adresa@exemplu.ro">adresa@exemplu.ro</a></footer>
+</div>
+
+<script>
+/* ===== EDITEAZĂ AICI: adaugă, șterge sau modifică publicațiile =====
+   type: Articol, Carte, Studiu, Raport etc. (apare automat ca filtru)
+   link: adresa de citire; pdf: fișierul din folderul pdf/ (lasă "" dacă nu există) */
+const PUBLICATII = [
+  { title:"Titlul primei publicații", authors:"Numele Tău, Coautor Exemplu", year:2025, type:"Articol",
+    venue:"Numele revistei, nr. 12", description:"O scurtă descriere de două-trei propoziții despre ce prezintă lucrarea.",
+    link:"https://exemplu.ro/articol-1", pdf:"pdf/articol-1.pdf" },
+  { title:"Titlul celei de-a doua publicații", authors:"Numele Tău", year:2024, type:"Carte",
+    venue:"Editura Exemplu", description:"Descrierea cărții, subiectul și publicul căruia i se adresează.",
+    link:"https://exemplu.ro/carte", pdf:"" },
+  { title:"Titlul celei de-a treia publicații", authors:"Coautor Exemplu, Numele Tău", year:2024, type:"Studiu",
+    venue:"Conferința Exemplu", description:"Pe scurt, întrebarea studiată și concluzia principală.",
+    link:"", pdf:"pdf/studiu.pdf" }
+];
+/* ================================================================= */
+
+const list=document.getElementById('list'), q=document.getElementById('q'), chips=document.getElementById('chips');
+let tip='Toate';
+const types=['Toate',...new Set(PUBLICATII.map(p=>p.type))];
+types.forEach(t=>{
+  const b=document.createElement('button');
+  b.className='chip'; b.textContent=t; b.setAttribute('aria-pressed',t===tip);
+  b.onclick=()=>{tip=t;[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===t));render()};
+  chips.appendChild(b);
+});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){
+  const term=q.value.trim().toLowerCase();
+  const items=PUBLICATII.filter(p=>(tip==='Toate'||p.type===tip)&&
+    [p.title,p.authors,p.description,p.venue,p.type].join(' ').toLowerCase().includes(term))
+    .sort((a,b)=>b.year-a.year);
+  if(!items.length){list.innerHTML='<p class="empty">Nu am găsit nicio publicație. Încearcă alt termen sau alt filtru.</p>';return}
+  const years=[...new Set(items.map(p=>p.year))];
+  list.innerHTML=years.map(y=>`<section class="year"><h2>${y}</h2><div>`+
+    items.filter(p=>p.year===y).map(p=>`<article class="pub">
+      <h3>${esc(p.title)}</h3>
+      <p class="meta">${esc(p.authors)}, ${esc(p.venue)}</p>
+      <p class="desc">${esc(p.description)}</p>
+      <div class="links">${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Citește online</a>`:''}${p.pdf?`<a href="${esc(p.pdf)}" download>Descarcă PDF</a>`:''}</div>
+    </article>`).join('')+`</div></section>`).join('');
+}
+q.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
